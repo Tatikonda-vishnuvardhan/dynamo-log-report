@@ -4,11 +4,10 @@ set -euo pipefail
 # Ensure the reward/CTRF output directory exists (Harbor spec: /logs/verifier/)
 mkdir -p /logs/verifier
 
-# Run pytest with CTRF JSON output for Harbor
-# pytest-json-ctrf is installed in the environment image
+# Run pytest with CTRF JSON output for Harbor.
+# pytest-json-ctrf plugin uses: --ctrf <output_path>
 pytest /tests/test_outputs.py \
-    --json-report \
-    --json-report-file=/logs/verifier/ctrf.json \
+    --ctrf /logs/verifier/ctrf.json \
     -rA \
     -v
 
