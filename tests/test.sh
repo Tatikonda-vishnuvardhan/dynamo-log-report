@@ -1,5 +1,7 @@
 #!/bin/bash
-set -euo pipefail
+# Do NOT use -e: pytest exits with code 1 on test failure, which would abort
+# the script before reward.txt is written. We capture the exit code manually.
+set -uo pipefail
 
 # Ensure the reward/CTRF output directory exists (Harbor spec: /logs/verifier/)
 mkdir -p /logs/verifier
@@ -9,7 +11,7 @@ mkdir -p /logs/verifier
 pytest /tests/test_outputs.py \
     --ctrf /logs/verifier/ctrf.json \
     -rA \
-    -v
+    -v || true   # prevent set -o pipefail from aborting before reward write
 
 EXIT_CODE=$?
 
