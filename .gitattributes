@@ -1,0 +1,8 @@
+* text=auto
+
+# Shell scripts must have LF line endings in the container
+*.sh text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.log text eol=lf
